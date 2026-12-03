@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free AI Tools Hub — Discover Free AI Tools</title>
+<meta name="description" content="A curated, searchable directory of free AI tools for developers, creators, students, and startups." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background:#070b16; color:#e6edf7; }
+  .glass { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); backdrop-filter:blur(14px); }
+  .glow { background:radial-gradient(600px circle at 20% 10%, rgba(99,102,241,.28), transparent 55%), radial-gradient(700px circle at 85% 20%, rgba(16,185,129,.20), transparent 55%); }
+  .card:hover { transform:translateY(-4px); border-color:rgba(129,140,248,.55); box-shadow:0 18px 45px -18px rgba(99,102,241,.45); }
+  .card { transition:.22s ease; }
+  ::-webkit-scrollbar { width:9px }
+  ::-webkit-scrollbar-thumb { background:#2b3450; border-radius:99px }
+</style>
+</head>
+<body class="glow min-h-screen">
+
+<header class="sticky top-0 z-40 glass border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 grid place-items-center font-black text-black">AI</div>
+      <div>
+        <h1 class="font-extrabold text-lg leading-tight">Free AI Tools Hub</h1>
+        <p class="text-xs text-slate-400">Free AI tools for builders & creators</p>
+      </div>
+    </div>
+    <a href="https://github.com/prataps9/free-ai-tools-hub" target="_blank" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-semibold">
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-5 pb-20">
+  <section class="pt-14 pb-10 text-center">
+    <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-400/10 text-emerald-300 border border-emerald-400/25">100% Free & Free-tier AI Tools</span>
+    <h2 class="mt-5 text-4xl sm:text-6xl font-extrabold tracking-tight">Find the best <span class="bg-gradient-to-r from-indigo-400 to-emerald-300 bg-clip-text text-transparent">free AI tools</span></h2>
+    <p class="mt-4 text-slate-400 max-w-2xl mx-auto">A curated directory of AI tools for coding, chat, images, video, audio, writing, agents, and APIs. Built for developers, students, creators, and startups.</p>
+
+    <div class="mt-8 max-w-xl mx-auto relative">
+      <input id="search" type="text" placeholder="Search tools, categories, or use cases…" class="w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60 placeholder:text-slate-500" />
+    </div>
+
+    <div id="filters" class="mt-6 flex flex-wrap justify-center gap-2"></div>
+  </section>
+
+  <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="tools"></section>
+  <p id="empty" class="hidden text-center text-slate-500 mt-14">No tools found. Try another search.</p>
+</main>
+
+<footer class="border-t border-white/10 py-8 text-center text-sm text-slate-500">
+  Built by <span class="text-slate-300 font-semibold">PRATAP GAMING</span> · Free AI Tools Hub
+</footer>
+
+<script>
+const tools = [
+ {name:"ChatGPT", category:"Chat", desc:"Conversational AI for writing, coding, learning, brainstorming, and research.", link:"https://chat.openai.com", tags:["Chat","Writing","Coding"], price:"Free tier", badge:"Popular"},
+ {name:"Google Gemini", category:"Chat", desc:"Google’s multimodal AI assistant for text, images, coding, and research.", link:"https://gemini.google.com", tags:["Chat","Research","Multimodal"], price:"Free tier", badge:"Popular"},
+ {name:"Claude", category:"Chat", desc:"Anthropic’s AI assistant, strong for long documents, writing, analysis, and coding.", link:"https://claude.ai", tags:["Chat","Writing","Coding"], price:"Free tier"},
+ {name:"Perplexity", category:"Research", desc:"AI-powered answer engine with sources, citations, and research modes.", link:"https://www.perplexity.ai", tags:["Research","Search"], price:"Free tier", badge:"Research"},
+ {name:"Hugging Face", category:"Models", desc:"Open-source AI model hub with thousands of models, datasets, and demos.", link:"https://huggingface.co", tags:["Models","Open Source","ML"], price:"Free", badge:"Open Source"},
+ {name:"Ollama", category:"Local AI", desc:"Run open-source LLMs locally on your computer with a simple CLI.", link:"https://ollama.com", tags:["Local","LLM","Privacy"], price:"Free", badge:"Local"},
+ {name:"LM Studio", category:"Local AI", desc:"Discover, download, and run local LLMs with a desktop interface.", link:"https://lmstudio.ai", tags:["Local","LLM","Privacy"], price:"Free"},
+ {name:"GitHub Copilot Free", category:"Coding", desc:"AI coding assistant for code completion, chat, and development workflows.", link:"https://github.com/features/copilot", tags:["Coding","IDE","Developer"], price:"Free tier", badge:"Developer"},
+ {name:"Cursor", category:"Coding", desc:"AI-first code editor with agent-style coding and codebase awareness.", link:"https://cursor.com", tags:["Coding","IDE","Agent"], price:"Free tier"},
+ {name:"Codeium", category:"Coding", desc:"Free AI code completion and chat assistant for many IDEs and languages.", link:"https://codeium.com", tags:["Coding","Autocomplete","IDE"], price:"Free tier"},
+ {name:"v0", category:"UI", desc:"Generate production-ready React and Tailwind UI components from prompts.", link:"https://v0.dev", tags:["UI","React","Frontend"], price:"Free tier", badge:"Frontend"},
+ {name:"Bolt.new", category:"No-code", desc:"Build full-stack web apps in the browser using AI prompts.", link:"https://bolt.new", tags:["No-code","Web","Prototype"], price:"Free tier"},
+ {name:"Lovable", category:"No-code", desc:"Create web applications and product prototypes through natural-language prompts.", link:"https://lovable.dev", tags:["No-code","Web","SaaS"], price:"Free tier"},
+ {name:"Canva Magic Studio", category:"Design", desc:"AI design tools for images, presentations, social posts, and branding.", link:"https://www.canva.com", tags:["Design","Image","Marketing"], price:"Free tier"},
+ {name:"Leonardo AI", category:"Image", desc:"Generate AI art, game assets, product visuals, and creative images.", link:"https://leonardo.ai", tags:["Image","Art","Design"], price:"Free tier"},
+ {name:"Ideogram", category:"Image", desc:"AI image generator especially strong at readable text inside images.", link:"https://ideogram.ai", tags:["Image","Design","Text"], price:"Free tier"},
+ {name:"Runway", category:"Video", desc:"AI video generation, editing, background removal, and creative effects.", link:"https://runwayml.com", tags:["Video","Editing","Creative"], price:"Free tier"},
+ {name:"Pika", category:"Video", desc:"Create short AI videos from text prompts and images.", link:"https://pika.art", tags:["Video","Reels","Creative"], price:"Free tier"},
+ {name:"CapCut", category:"Video", desc:"Free video editor with AI captions, effects, templates, and mobile editing.", link:"https://www.capcut.com", tags:["Video","Reels","Editing"], price:"Free tier", badge:"Creator"},
+ {name:"ElevenLabs", category:"Audio", desc:"AI voice generation, voice cloning, dubbing, and text-to-speech.", link:"https://elevenlabs.io", tags:["Audio","Voice","TTS"], price:"Free tier"},
+ {name:"Suno", category:"Audio", desc:"Create original songs and music from text prompts.", link:"https://suno.com", tags:["Audio","Music","Creative"], price:"Free tier"},
+ {name:"Gamma", category:"Productivity", desc:"Create presentations, documents, and websites with AI.", link:"https://gamma.app", tags:["Productivity","Slides","Writing"], price:"Free tier"},
+ {name:"Notion AI", category:"Productivity", desc:"AI assistance for notes, documents, planning, summaries, and databases.", link:"https://www.notion.so/product/ai", tags:["Productivity","Notes","Writing"], price:"Free tier"},
+ {name:"Awesome Free LLM APIs", category:"API", desc:"Curated GitHub list of permanently free LLM APIs and API-key providers.", link:"https://github.com/mnfst/awesome-free-llm-apis", tags:["API","LLM","Developer"], price:"Free", badge:"GitHub"},
+ {name:"Free Coding Models", category:"API", desc:"Find and benchmark 170+ free coding LLM models across multiple providers.", link:"https://github.com/vava-nessa/free-coding-models", tags:["API","Coding","LLM"], price:"Free", badge:"GitHub"},
+ {name:"Free For Life", category:"Resources", desc:"Huge curated list of free developer tools, APIs, hosting, design, and AI resources.", link:"https://github.com/wdhdev/free-for-life", tags:["Resources","Developer","Free"], price:"Free", badge:"GitHub"}
+];
+
+const categories = ["All", ...new Set(tools.map(t=>t.category))];
+let active = "All";
+const grid=document.getElementById('tools'), filters=document.getElementById('filters'), search=document.getElementById('search'), empty=document.getElementById('empty');
+
+function badgeColor(b){
+ if(b==="Popular") return "bg-indigo-400/15 text-indigo-300 border-indigo-400/25";
+ if(b==="Open Source") return "bg-emerald-400/15 text-emerald-300 border-emerald-400/25";
+ if(b==="GitHub") return "bg-slate-400/15 text-slate-200 border-slate-400/25";
+ if(b==="Developer") return "bg-blue-400/15 text-blue-300 border-blue-400/25";
+ if(b==="Local") return "bg-orange-400/15 text-orange-300 border-orange-400/25";
+ return "bg-purple-400/15 text-purple-300 border-purple-400/25";
+}
+
+function render(){
+ const q=search.value.toLowerCase();
+ const list=tools.filter(t=>(active==="All"||t.category===active)&&(t.name+t.desc+t.tags.join(" ")).toLowerCase().includes(q));
+ grid.innerHTML=list.map(t=>`
+  <a href="${t.link}" target="_blank" class="card glass rounded-2xl p-5 block">
+   <div class="flex items-start justify-between gap-3">
+    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500/25 to-emerald-400/20 border border-white/10 grid place-items-center font-bold">${t.name[0]}</div>
+    ${t.badge?`<span class="text-[10px] font-bold px-2.5 py-1 rounded-full border ${badgeColor(t.badge)}">${t.badge}</span>`:""}
+   </div>
+   <h3 class="mt-4 font-bold text-lg">${t.name}</h3>
+   <p class="mt-2 text-sm text-slate-400 leading-relaxed">${t.desc}</p>
+   <div class="mt-4 flex flex-wrap gap-1.5">${t.tags.map(x=>`<span class="text-[11px] px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">${x}</span>`).join("")}</div>
+   <div class="mt-5 flex items-center justify-between">
+    <span class="text-xs font-semibold text-emerald-300">${t.price}</span>
+    <span class="text-xs font-semibold text-indigo-300">Visit →</span>
+   </div>
+  </a>`).join("");
+ empty.classList.toggle("hidden", list.length>0);
+}
+
+filters.innerHTML=categories.map(c=>`<button data-cat="${c}" class="px-4 py-2 rounded-xl text-sm font-semibold border transition ${c==="All"?"bg-indigo-500 border-indigo-400 text-white":"bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"}">${c}</button>`).join("");
+filters.addEventListener("click",e=>{
+ const b=e.target.closest("button"); if(!b)return;
+ active=b.dataset.cat;
+ [...filters.children].forEach(x=>{x.className=x.dataset.cat===active?"px-4 py-2 rounded-xl text-sm font-semibold border transition bg-indigo-500 border-indigo-400 text-white":"px-4 py-2 rounded-xl text-sm font-semibold border transition bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"});
+ render();
+});
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
